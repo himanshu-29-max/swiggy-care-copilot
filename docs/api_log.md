@@ -17,30 +17,30 @@ Response:
 
 ### `POST /predict-risk`
 
-**Call 1 (Valid — High Risk, HTTP 200, 763.47 ms):**
+**Call 1 (Valid — High Risk, HTTP 200, 930.50 ms):**
 Request:
 ```json
-{"order_id": "ORD000266", "customer_id": "C0001", "order_date": "2026-03-10", "order_hour": 20, "city": "Bengaluru", "city_tier": "Metro", "cuisine_category": "Biryani", "membership_level": "Gold", "payment_mode": "UPI", "weather": "Rain", "items_count": 3, "order_value_inr": 450, "delivery_distance_km": 4.5, "promised_eta_min": 30, "actual_delivery_min": 134, "restaurant_rating": 3.8, "customer_age": 29.0, "customer_tenure_days": 400, "orders_last_90d": 12, "avg_order_value_inr": 320}
+{"order_id": "ORD000266", "customer_id": "C0861", "order_date": "2026-05-08", "order_hour": 22, "city": "Bengaluru", "city_tier": "Metro", "cuisine_category": "North Indian", "membership_level": "Gold", "payment_mode": "UPI", "weather": "Clear", "items_count": 2, "order_value_inr": 406, "delivery_distance_km": 2.5, "promised_eta_min": 30, "actual_delivery_min": 134, "restaurant_rating": 3.7, "customer_age": 35.0, "customer_tenure_days": 899, "orders_last_90d": 15, "avg_order_value_inr": 338}
 ```
 Response:
 ```json
-{"order_id":"ORD000266","risk_probability":0.8625,"risk_threshold":0.2,"is_high_risk":true}
+{"order_id":"ORD000266","risk_probability":0.785,"risk_threshold":0.2,"is_high_risk":true}
 ```
 
-**Call 2 (Valid — Low Risk, HTTP 200, 776.85 ms):**
+**Call 2 (Valid — Low Risk, HTTP 200, 723.65 ms):**
 Request:
 ```json
-{"order_id": "ORD000002", "customer_id": "C0001", "order_date": "2026-03-10", "order_hour": 20, "city": "Bengaluru", "city_tier": "Metro", "cuisine_category": "Biryani", "membership_level": "Gold", "payment_mode": "UPI", "weather": "Clear", "items_count": 3, "order_value_inr": 450, "delivery_distance_km": 4.5, "promised_eta_min": 29, "actual_delivery_min": 37, "restaurant_rating": 4.5, "customer_age": 29.0, "customer_tenure_days": 400, "orders_last_90d": 12, "avg_order_value_inr": 320}
+{"order_id": "ORD000002", "customer_id": "C0973", "order_date": "2026-06-02", "order_hour": 16, "city": "Hyderabad", "city_tier": "Metro", "cuisine_category": "Fast Food", "membership_level": "Silver", "payment_mode": "UPI", "weather": "Rain", "items_count": 6, "order_value_inr": 688, "delivery_distance_km": 3.5, "promised_eta_min": 29, "actual_delivery_min": 37, "restaurant_rating": 3.2, "customer_age": 26.0, "customer_tenure_days": 347, "orders_last_90d": 8, "avg_order_value_inr": 811}
 ```
 Response:
 ```json
-{"order_id":"ORD000002","risk_probability":0.0261,"risk_threshold":0.2,"is_high_risk":false}
+{"order_id":"ORD000002","risk_probability":0.0841,"risk_threshold":0.2,"is_high_risk":false}
 ```
 
-**Call 3 (Invalid — Negative `order_value_inr`, HTTP 422, 690.01 ms):**
+**Call 3 (Invalid — Negative `order_value_inr`, HTTP 422, 661.68 ms):**
 Request:
 ```json
-{"order_id": "ORD000266", "customer_id": "C0001", "order_date": "2026-03-10", "order_hour": 20, "city": "Bengaluru", "city_tier": "Metro", "cuisine_category": "Biryani", "membership_level": "Gold", "payment_mode": "UPI", "weather": "Rain", "items_count": 3, "order_value_inr": -100, "delivery_distance_km": 4.5, "promised_eta_min": 30, "actual_delivery_min": 134, "restaurant_rating": 3.8, "customer_age": 29.0, "customer_tenure_days": 400, "orders_last_90d": 12, "avg_order_value_inr": 320}
+{"order_id": "ORD000266", "customer_id": "C0861", "order_date": "2026-05-08", "order_hour": 22, "city": "Bengaluru", "city_tier": "Metro", "cuisine_category": "North Indian", "membership_level": "Gold", "payment_mode": "UPI", "weather": "Clear", "items_count": 2, "order_value_inr": -100, "delivery_distance_km": 2.5, "promised_eta_min": 30, "actual_delivery_min": 134, "restaurant_rating": 3.7, "customer_age": 35.0, "customer_tenure_days": 899, "orders_last_90d": 15, "avg_order_value_inr": 338}
 ```
 Response:
 ```json

@@ -7,9 +7,9 @@
 
 ### Three Fixed-Size Chunks Cut Mid-Word or Mid-Sentence
 
-1. **`F001`**: `' more after the\npromised ETA, the credit is 100 INR. ... ## P02 - Refund Timelines\nApproved refunds go back to the original paym'` — starts mid-sentence and ends mid-word (`paym`), mixing P01's credit rules with P02's payment methods.
-2. **`F003`**: `'aced.\n\n## P03 - Missing or Wrong Items\n... Care will\neither refund the value of the affected item or arrange a replacement delivery'` — starts mid-word (`aced` from `placed`) and cuts off before `"whichever the customer prefers"`.
-3. **`F005`**: `'und of up to 100 percent of the\naffected item value... ## P05 - Failed Payments with Amount Deducted\nIf money is deducted but the order is not confirmed, the am'` — starts mid-word (`und` from `refund`) and cuts off mid-word (`am` from `amount`), losing P05's 48-hour reversal rule.
+1. **`F001`**: `' more after the\npromised ETA, the credit is 100 INR. Credits are added automatically within 24\nhours and do not need a request.\n\n## P02 - Refund Timelines\nApproved refunds go back to the original paym'` — starts mid-sentence and ends mid-word (`paym`), mixing P01's credit rules with P02's payment methods.
+2. **`F003`**: `'aced.\n\n## P03 - Missing or Wrong Items\nA missing or incorrect item must be reported within 2 hours of delivery. Care will\neither refund the value of the affected item or arrange a replacement delivery'` — starts mid-word (`aced` from `placed`) and cuts off before `"whichever the customer prefers"`.
+3. **`F005`**: `'und of up to 100 percent of the\naffected item value and the restaurant is flagged for review.\n\n## P05 - Failed Payments with Amount Deducted\nIf money is deducted but the order is not confirmed, the am'` — starts mid-word (`und` from `refund`) and cuts off mid-word (`am` from `amount`), losing P05's 48-hour reversal rule.
 
 Cutting mid-word and mid-sentence breaks numbers, conditions, and policy boundaries, which hurts both embedding quality and answer completeness.
 
