@@ -28,6 +28,7 @@ python -m src.train
 python -m src.text
 python -m src.rag
 python -m src.agent
+python -m unittest discover -s tests -v
 uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
