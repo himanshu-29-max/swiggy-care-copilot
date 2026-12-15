@@ -13,7 +13,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Note: `all-MiniLM-L6-v2` downloads once from Hugging Face on first run and caches locally; no API keys or paid services are used anywhere.
+Note: `all-MiniLM-L6-v2` downloads once from Hugging Face on first run and caches locally; no API keys or paid services are used anywhere. I added the PyTorch CPU index at the top of `requirements.txt` so `torch==2.15.0+cpu` installs without needing a GPU or CUDA setup.
 
 ## How to reproduce
 
