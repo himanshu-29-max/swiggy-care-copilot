@@ -14,6 +14,15 @@ def _load_static_sections():
         return f.read().strip()
 
 
+def _sanitize_prompt_text(text):
+    # Prevent user-supplied text from mimicking prompt section boundaries in mock_llm.
+    return re.sub(
+        r"\b(Goal|Context|Conversation History|Constraint|Format|Example)\s*:",
+        r"\1 -",
+        str(text),
+    )
+
+
 def build_prompt(query, chunks, history=None):
     static_text = _load_static_sections()
     goal_part = static_text.split("Constraint:")[0].strip()
@@ -25,19 +34,20 @@ def build_prompt(query, chunks, history=None):
         lines = []
         for ch in chunks:
             tag = ch.get("id", "POLICY")
-            text = ch.get("text", "").strip()
+            text = _sanitize_prompt_text(ch.get("text", "").strip())
             lines.append(f"[{tag}] {text}")
         context_block = "\n\n".join(lines)
 
     hist_block = ""
     if history:
-        hist_block = f"\n\nConversation History:\n{history.strip()}"
+        hist_block = f"\n\nConversation History:\n{_sanitize_prompt_text(history.strip())}"
 
+    clean_query = _sanitize_prompt_text(query)
     prompt = (
         f"{goal_part}\n\n"
         f"Context:\n{context_block}{hist_block}\n\n"
         f"{rest_part}\n\n"
-        f"User: {query}\n"
+        f"User: {clean_query}\n"
         f"Answer:"
     )
     return prompt
